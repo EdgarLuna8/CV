@@ -10,17 +10,14 @@ const contactLinks = [
 ];
 
 const highlights = [
-  'Data & Tech Lead',
-  'AI Architect',
-  'AI Evangelist',
-  'IT Engineer',
-  'Analytics Engineer',
-  'Full-Stack Developer',
+  'IT Product Engineering Manager',
+  'Technical Leadership',
+  'Cloud Engineering',
+  'Business Systems Analysis',
+  'Product Delivery',
   'Enterprise Architecture',
-  'Technical Project Lead',
-  'Data & BI Strategy',
-  'Cloud & Automation',
-  'Business Systems Analyst',
+  'Data, Analytics & AI',
+  'Full-Stack Development',
 ];
 
 const leadershipFocus = [
@@ -33,8 +30,19 @@ const leadershipFocus = [
 const jobs = [
   {
     company: 'PiSA',
+    role: 'IT Product Engineering Manager',
+    period: 'Oct 2026 - Present',
+    bullets: [
+      'Provide technical leadership across product engineering initiatives',
+      'Contribute to cloud engineering and technical architecture',
+      'Analyze business requirements and translate them into technical solutions',
+      'Coordinate product delivery and align business and technology stakeholders',
+    ],
+  },
+  {
+    company: 'PiSA',
     role: 'Data Expert',
-    period: 'May 2025 - Present',
+    period: 'May 2025 - Sep 2026',
     bullets: [
       'BI & analytics initiatives',
       'Cloud data platforms with BigQuery',
@@ -152,10 +160,10 @@ const skillGroups = [
   },
 ];
 
-const traits = ['Proactive', 'Versatile', 'Geek', 'VISA', 'Passport', 'Single'];
+const traits = ['Technical leadership', 'Cross-functional collaboration', 'Business alignment'];
 
 const summary =
-  'IT Engineer, Tech Lead and Analytics Engineer with 5+ years of experience designing scalable, secure and efficient technology systems. Experienced in AI architecture and adoption, data platforms, business systems, software architecture, automation, full-stack development, technical leadership and business-technology alignment.';
+  'IT Product Engineering Manager with 5+ years of experience across software engineering, data and technology delivery. Combines technical leadership, cloud engineering and business systems analysis to connect product needs with architecture and implementation. Experience includes data platforms, automation, AI and full-stack development.';
 
 const About = () => {
   const [printMode, setPrintMode] = useState('visual');
@@ -197,13 +205,13 @@ const About = () => {
           <div className={styles.identity}>
             <p className={styles.kicker}>Curriculum Vitae</p>
             <h1>Edgar Luna</h1>
-            <p>Data & Tech Lead</p>
+            <p>IT Product Engineering Manager</p>
           </div>
 
           <p className={styles.about}>
-            I am Edgar Luna, an innovative IT Engineer, Tech Lead and Analytics Engineer with over
-            5 years of experience designing scalable, secure and efficient technology systems while
-            aligning IT strategy with business objectives.
+            IT Product Engineering Manager connecting business needs with technical solutions.
+            My work spans technical leadership, cloud engineering, business systems analysis and
+            product delivery.
           </p>
 
           <section className={styles.panel}>
@@ -255,8 +263,8 @@ const About = () => {
         <div className={styles.content}>
           <section className={styles.heroStrip}>
             <div>
-              <p className={styles.kicker}>Data, AI, Architecture and Delivery</p>
-              <h2>Engineering intelligent systems that connect data, AI and business value.</h2>
+              <p className={styles.kicker}>Product, Engineering and Cloud</p>
+              <h2>Connecting product needs, technical teams and engineering delivery.</h2>
             </div>
             <div className={styles.metrics} aria-label="Quick profile metrics">
               <span>5+ Years</span>
@@ -338,7 +346,7 @@ const About = () => {
       <section className={styles.atsResume} aria-label="ATS resume">
         <header className={styles.atsHeader}>
           <h1>Edgar Luna</h1>
-          <p>Data & Tech Lead | AI Architect | IT Engineer | Analytics Engineer | Full-Stack Developer</p>
+          <p>IT Product Engineering Manager | Technical Leadership | Cloud Engineering | Business Systems Analysis</p>
           <address>
             Zapopan, Jalisco, Mexico | Phone: +52 333 009 9430 | Email: ealuna1998@gmail.com |
             LinkedIn: linkedin.com/in/edgarluna8 | GitHub: github.com/edgarluna8
