@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import styles from './about.module.css';
+import { labels, highlightsEs, leadershipEs, jobsEs, educationEs, skillsEs } from './spanish';
 
 const contactLinks = [
   { label: 'Phone', value: '+52 333 009 9430', href: 'https://wa.me/523330099430' },
@@ -167,6 +168,16 @@ const summary =
 
 const About = () => {
   const [printMode, setPrintMode] = useState('visual');
+  const [language, setLanguage] = useState('en');
+  const isSpanish = language === 'es';
+  const copy = (english, key) => isSpanish ? labels[key] : english;
+  const displayedJobs = isSpanish ? jobs.map((job, index) => ({ ...job, ...jobsEs[index] })) : jobs;
+  const displayedEducation = isSpanish ? educationEs : education;
+  const displayedSkills = isSpanish ? skillsEs : skillGroups;
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   useEffect(() => {
     const resetPrintMode = () => setPrintMode('visual');
@@ -184,7 +195,7 @@ const About = () => {
 
   return (
     <main className={`${styles.page} ${printMode === 'ats' ? styles.printAts : styles.printVisual}`}>
-      <div className={styles.printToolbar} aria-label="Download options">
+      <div className={styles.printToolbar} aria-label={copy('Download options', 'toolbar')}>
         <button type="button" onClick={() => handlePrint('visual')}>
           PDF
         </button>
@@ -193,6 +204,9 @@ const About = () => {
         </button>
         <a href="mailto:ealuna1998@gmail.com">Email</a>
         <a href="https://www.linkedin.com/in/edgarluna8/">LinkedIn</a>
+        <button type="button" onClick={() => setLanguage(isSpanish ? 'en' : 'es')} aria-label={isSpanish ? 'Switch to English' : 'Cambiar a español'}>
+          {isSpanish ? 'English' : 'Español'}
+        </button>
       </div>
 
       <section className={styles.shell} aria-label="Edgar Luna curriculum">
@@ -209,17 +223,15 @@ const About = () => {
           </div>
 
           <p className={styles.about}>
-            IT Product Engineering Manager connecting business needs with technical solutions.
-            My work spans technical leadership, cloud engineering, business systems analysis and
-            product delivery.
+            {copy('I am an IT Product Engineering Manager with over five years of experience across technology, data and software development. I connect business needs with technical solutions, combining team leadership, cloud engineering and systems analysis to move products forward.', 'about')}
           </p>
 
           <section className={styles.panel}>
-            <h2>Reach Me At</h2>
+            <h2>{copy('Reach Me At', 'contact')}</h2>
             <div className={styles.contactList}>
               {contactLinks.map((link) => (
                 <a key={link.label} href={link.href} className={styles.contactItem}>
-                  <span>{link.label}</span>
+                  <span>{isSpanish && link.label === 'Phone' ? 'Teléfono' : isSpanish && link.label === 'Location' ? 'Ubicación' : link.label}</span>
                   <strong>{link.value}</strong>
                 </a>
               ))}
@@ -227,18 +239,18 @@ const About = () => {
           </section>
 
           <section className={styles.panel}>
-            <h2>Core Profile</h2>
+            <h2>{copy('Core Profile', 'profile')}</h2>
             <div className={styles.chips}>
-              {highlights.map((item) => (
+              {(isSpanish ? highlightsEs : highlights).map((item) => (
                 <span key={item}>{item}</span>
               ))}
             </div>
           </section>
 
           <section className={`${styles.panel} ${styles.leadershipPanel}`}>
-            <h2>Leadership Focus</h2>
+            <h2>{copy('Leadership Focus', 'leadership')}</h2>
             <div className={styles.leadershipList}>
-              {leadershipFocus.map(([label, value]) => (
+              {(isSpanish ? leadershipEs : leadershipFocus).map(([label, value]) => (
                 <div key={label}>
                   <strong>{label}</strong>
                   <span>{value}</span>
@@ -248,7 +260,7 @@ const About = () => {
           </section>
 
           <section className={`${styles.panel} ${styles.certificationPanel}`}>
-            <h2>Certifications</h2>
+            <h2>{copy('Certifications', 'certifications')}</h2>
             <div className={styles.certificationList}>
               {certifications.map(([name, issuer]) => (
                 <div key={`${name}-${issuer}`}>
@@ -263,20 +275,20 @@ const About = () => {
         <div className={styles.content}>
           <section className={styles.heroStrip}>
             <div>
-              <p className={styles.kicker}>Product, Engineering and Cloud</p>
-              <h2>Connecting product needs, technical teams and engineering delivery.</h2>
+              <p className={styles.kicker}>{copy('Product, Engineering and Cloud', 'hero')}</p>
+              <h2>{copy('Connecting product needs, technical teams and engineering delivery.', 'headline')}</h2>
             </div>
             <div className={styles.metrics} aria-label="Quick profile metrics">
-              <span>5+ Years</span>
-              <span>Spanish 100%</span>
-              <span>English B2</span>
+              <span>{copy('5+ Years', 'years')}</span>
+              <span>{copy('Spanish 100%', 'spanish')}</span>
+              <span>{copy('English B2', 'english')}</span>
             </div>
           </section>
 
           <section className={styles.section}>
-            <h2>Career History</h2>
+            <h2>{copy('Career History', 'career')}</h2>
             <div className={styles.timeline}>
-              {jobs.map((job) => (
+              {displayedJobs.map((job) => (
                 <article className={styles.timelineItem} key={`${job.company}-${job.role}`}>
                   <div>
                     <h3>{job.company}</h3>
@@ -295,9 +307,9 @@ const About = () => {
           </section>
 
           <section className={styles.section}>
-            <h2>Academic History</h2>
+            <h2>{copy('Academic History', 'education')}</h2>
             <div className={styles.educationGrid}>
-              {education.map((item) => (
+              {displayedEducation.map((item) => (
                 <article className={styles.educationCard} key={item.school}>
                   <h3>{item.school}</h3>
                   <p>
@@ -314,9 +326,9 @@ const About = () => {
           </section>
 
           <section className={styles.section}>
-            <h2>Leadership & Technical Capabilities</h2>
+            <h2>{copy('Leadership & Technical Capabilities', 'skills')}</h2>
             <div className={styles.skillsGrid}>
-              {skillGroups.map((group) => (
+              {displayedSkills.map((group) => (
                 <article className={styles.skillCard} key={group.title}>
                   <h3>{group.title}</h3>
                   <p className={styles.skillFocus}>{group.focus}</p>
@@ -333,9 +345,9 @@ const About = () => {
           </section>
 
           <section className={`${styles.section} ${styles.traitSection}`}>
-            <h2>Personal Signals</h2>
+            <h2>{copy('Personal Signals', 'traits')}</h2>
             <div className={styles.traits}>
-              {traits.map((trait) => (
+              {(isSpanish ? ['Liderazgo técnico', 'Colaboración entre equipos', 'Alineación con el negocio'] : traits).map((trait) => (
                 <span key={trait}>{trait}</span>
               ))}
             </div>
@@ -346,21 +358,21 @@ const About = () => {
       <section className={styles.atsResume} aria-label="ATS resume">
         <header className={styles.atsHeader}>
           <h1>Edgar Luna</h1>
-          <p>IT Product Engineering Manager | Technical Leadership | Cloud Engineering | Business Systems Analysis</p>
+          <p>{copy('IT Product Engineering Manager | Technical Leadership | Cloud Engineering | Business Systems Analysis', 'atsRole')}</p>
           <address>
-            Zapopan, Jalisco, Mexico | Phone: +52 333 009 9430 | Email: ealuna1998@gmail.com |
+            Zapopan, Jalisco, Mexico | {copy('Phone', 'phone')}: +52 333 009 9430 | Email: ealuna1998@gmail.com |
             LinkedIn: linkedin.com/in/edgarluna8 | GitHub: github.com/edgarluna8
           </address>
         </header>
 
         <section className={styles.atsSection}>
-          <h2>Summary</h2>
-          <p>{summary}</p>
+          <h2>{copy('Summary', 'atsSummary')}</h2>
+          <p>{isSpanish ? labels.summary : summary}</p>
         </section>
 
         <section className={styles.atsSection}>
-          <h2>Experience</h2>
-          {jobs.map((job) => (
+          <h2>{copy('Experience', 'atsExperience')}</h2>
+          {displayedJobs.map((job) => (
             <article className={styles.atsItem} key={`ats-${job.company}-${job.role}`}>
               <h3>{job.company}</h3>
               <p>
@@ -376,8 +388,8 @@ const About = () => {
         </section>
 
         <section className={styles.atsSection}>
-          <h2>Education</h2>
-          {education.map((item) => (
+          <h2>{copy('Education', 'education')}</h2>
+          {displayedEducation.map((item) => (
             <article className={styles.atsItem} key={`ats-${item.school}`}>
               <h3>{item.school}</h3>
               <p>
@@ -388,7 +400,7 @@ const About = () => {
         </section>
 
         <section className={styles.atsSection}>
-          <h2>Certifications</h2>
+          <h2>{copy('Certifications', 'certifications')}</h2>
           <ul>
             {certifications.map(([name, issuer]) => (
               <li key={`ats-${name}-${issuer}`}>
@@ -399,8 +411,8 @@ const About = () => {
         </section>
 
         <section className={styles.atsSection}>
-          <h2>Skills</h2>
-          {skillGroups.map((group) => (
+          <h2>{copy('Skills', 'atsSkills')}</h2>
+          {displayedSkills.map((group) => (
             <p key={`ats-${group.title}`}>
               <strong>{group.title}:</strong> {group.focus}{' '}
               {group.items.map(([label, value]) => `${label}: ${value}`).join('; ')}
